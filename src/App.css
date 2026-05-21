@@ -1,0 +1,304 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+button { cursor: pointer; border: none; font-family: inherit; }
+textarea, input, select { font-family: inherit; outline: none; }
+
+/* ══════════════════════════════════════
+   THEME: LIGHT (default)
+══════════════════════════════════════ */
+:root,
+[data-theme="light"] {
+  --bg-app:        #f1f5f9;
+  --bg-sidebar:    #ffffff;
+  --bg-card:       #ffffff;
+  --bg-page:       #f1f5f9;
+  --bg-input:      #f8fafc;
+  --bg-header:     linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
+  --bg-nav-active: #eff6ff;
+  --bg-nav-hover:  #f0f7ff;
+  --border:        #f0f4f8;
+  --border-input:  #e2e8f0;
+  --text-primary:  #1e293b;
+  --text-secondary:#64748b;
+  --text-muted:    #94a3b8;
+  --text-nav:      #64748b;
+  --text-nav-active:#1a56db;
+  --brand:         #1a56db;
+  --brand-light:   #eff6ff;
+  --shadow:        0 2px 10px rgba(0,0,0,.06);
+  --shadow-card:   0 2px 10px rgba(0,0,0,.06);
+  --scrollbar:     #cbd5e1;
+  --table-head:    #f8fafc;
+  --table-stripe:  #f8fafc;
+}
+
+/* ══════════════════════════════════════
+   THEME: DARK
+══════════════════════════════════════ */
+[data-theme="dark"] {
+  --bg-app:        #0f172a;
+  --bg-sidebar:    #1e293b;
+  --bg-card:       #1e293b;
+  --bg-page:       #0f172a;
+  --bg-input:      #0f172a;
+  --bg-header:     linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --bg-nav-active: rgba(59,130,246,.15);
+  --bg-nav-hover:  rgba(59,130,246,.08);
+  --border:        #334155;
+  --border-input:  #334155;
+  --text-primary:  #f1f5f9;
+  --text-secondary:#94a3b8;
+  --text-muted:    #64748b;
+  --text-nav:      #94a3b8;
+  --text-nav-active:#60a5fa;
+  --brand:         #3b82f6;
+  --brand-light:   rgba(59,130,246,.12);
+  --shadow:        0 2px 10px rgba(0,0,0,.4);
+  --shadow-card:   0 2px 10px rgba(0,0,0,.4);
+  --scrollbar:     #334155;
+  --table-head:    #0f172a;
+  --table-stripe:  #162032;
+}
+
+/* ══════════════════════════════════════
+   THEME: INDUSTRIAL
+══════════════════════════════════════ */
+[data-theme="industrial"] {
+  --bg-app:        #0d1b2a;
+  --bg-sidebar:    #0a1628;
+  --bg-card:       #112240;
+  --bg-page:       #0d1b2a;
+  --bg-input:      #0a1628;
+  --bg-header:     linear-gradient(135deg, #0a1628 0%, #1e3a5f 100%);
+  --bg-nav-active: rgba(14,165,233,.15);
+  --bg-nav-hover:  rgba(14,165,233,.08);
+  --border:        #1e3a5f;
+  --border-input:  #1e3a5f;
+  --text-primary:  #e2e8f0;
+  --text-secondary:#7a9bb5;
+  --text-muted:    #4a6a85;
+  --text-nav:      #7a9bb5;
+  --text-nav-active:#38bdf8;
+  --brand:         #0ea5e9;
+  --brand-light:   rgba(14,165,233,.12);
+  --shadow:        0 2px 10px rgba(0,0,0,.5);
+  --shadow-card:   0 2px 10px rgba(0,0,0,.5);
+  --scrollbar:     #1e3a5f;
+  --table-head:    #0a1628;
+  --table-stripe:  #0d1b2a;
+}
+
+/* ══════════════════════════════════════
+   APPLY VARIABLES GLOBALLY
+══════════════════════════════════════ */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background .3s ease, color .3s ease;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  margin-left: 220px;
+  flex: 1;
+  min-height: 100vh;
+  overflow-y: auto;
+  background: var(--bg-page);
+  transition: background .3s ease;
+}
+
+/* ── Sidebar theming ── */
+.sidebar {
+  background: var(--bg-sidebar) !important;
+  border-right-color: var(--border) !important;
+}
+.sidebar-brand { border-bottom-color: var(--border) !important; }
+.brand-name    { color: var(--brand) !important; }
+.nav-item      { color: var(--text-nav) !important; }
+.nav-item:hover  { background: var(--bg-nav-hover) !important; color: var(--text-nav-active) !important; }
+.nav-item.active { background: var(--bg-nav-active) !important; color: var(--text-nav-active) !important; }
+.nav-indicator   { background: var(--brand) !important; }
+.sidebar-bottom  { border-top-color: var(--border) !important; }
+.user-card       { background: var(--bg-nav-hover) !important; }
+.user-name       { color: var(--text-primary) !important; }
+.user-role       { color: var(--text-muted) !important; }
+
+/* ── Page & cards ── */
+.page { background: var(--bg-page); }
+.page-title  { color: var(--text-primary) !important; }
+.page-sub    { color: var(--text-secondary) !important; }
+
+.dash-card,
+.equip-card,
+.trouble-card,
+.detail-card,
+.safety-card-item,
+.support-section,
+.settings-card,
+.schedule-table-wrap,
+.pm-legend,
+.legend-card,
+.expert-card,
+.chat-window,
+.chat-topics {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+/* ── Text inside cards ── */
+.card-title, .ec-name, .tc-problem, .sci-title,
+.expert-name, .cm-expert-name, .sc-title, .section-heading,
+.legend-title, .equip-name, .sched-equip, .alert-equip,
+.td-name, .faq-q, .step-text, .detail-desc {
+  color: var(--text-primary) !important;
+}
+.ec-desc, .tc-equip, .tc-desc, .sci-desc, .expert-role,
+.equip-loc, .sched-task, .alert-prob, .td-task, .td-freq,
+.td-assign, .lc-row, .disclaimer, .toggle-desc, .chat-hint,
+.cm-time, .msg-time, .ct-title, .topics-title {
+  color: var(--text-secondary) !important;
+}
+
+/* ── Inputs ── */
+.chat-input, .chat-textarea, .form-group input,
+.form-group select, .form-group textarea,
+.chat-modal-input input {
+  background: var(--bg-input) !important;
+  border-color: var(--border-input) !important;
+  color: var(--text-primary) !important;
+}
+.chat-input:focus, .chat-textarea:focus,
+.form-group input:focus, .form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--brand) !important;
+  background: var(--bg-card) !important;
+}
+
+/* ── Chat messages ── */
+.cm-bubble-bot, .msg-bubble-assistant {
+  background: var(--bg-card) !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+.cm-bubble-bot h1, .cm-bubble-bot h2, .cm-bubble-bot h3,
+.msg-bubble-assistant h1, .msg-bubble-assistant h2, .msg-bubble-assistant h3 {
+  color: var(--text-primary) !important;
+}
+.cm-bubble-bot strong, .msg-bubble-assistant strong { color: var(--brand) !important; }
+.cm-bubble-bot hr, .msg-bubble-assistant hr { border-top-color: var(--border) !important; }
+.cm-bubble-bot table th, .msg-bubble-assistant th { background: var(--table-head) !important; }
+.cm-bubble-bot td, .msg-bubble-assistant td { border-color: var(--border) !important; }
+.cm-bubble-bot tr:nth-child(even) td,
+.msg-bubble-assistant tr:nth-child(even) td { background: var(--table-stripe) !important; }
+
+/* ── Chat topics sidebar ── */
+.ct-group-label { color: var(--text-primary) !important; }
+.ct-prompt { color: var(--text-secondary) !important; }
+.ct-prompt:hover { background: var(--brand-light) !important; color: var(--brand) !important; }
+
+/* ── Chat input area ── */
+.chat-input-area, .input-zone { background: var(--bg-card) !important; border-top-color: var(--border) !important; }
+.chat-chip { background: var(--bg-input) !important; border-color: var(--border-input) !important; color: var(--text-secondary) !important; }
+.chat-chip:hover { background: var(--brand-light) !important; color: var(--brand) !important; border-color: var(--brand) !important; }
+.quick-chips .chip { background: var(--bg-input) !important; border-color: var(--border-input) !important; color: var(--text-secondary) !important; }
+.quick-chips .chip:hover { background: var(--brand-light) !important; color: var(--brand) !important; }
+
+/* ── Table ── */
+.schedule-table th { background: var(--table-head) !important; color: var(--text-secondary) !important; border-bottom-color: var(--border) !important; }
+.schedule-table td { border-bottom-color: var(--border) !important; color: var(--text-primary) !important; }
+.schedule-table tr:hover td { background: var(--bg-input) !important; }
+.row-overdue td { background: color-mix(in srgb, #ef4444 5%, var(--bg-card)) !important; }
+
+/* ── KPI cards ── */
+[data-theme="dark"] .kpi-blue,
+[data-theme="industrial"] .kpi-blue  { background: rgba(59,130,246,.12) !important; border-color: rgba(59,130,246,.25) !important; }
+[data-theme="dark"] .kpi-green,
+[data-theme="industrial"] .kpi-green { background: rgba(34,197,94,.1) !important; border-color: rgba(34,197,94,.2) !important; }
+[data-theme="dark"] .kpi-orange,
+[data-theme="industrial"] .kpi-orange{ background: rgba(245,158,11,.1) !important; border-color: rgba(245,158,11,.2) !important; }
+[data-theme="dark"] .kpi-red,
+[data-theme="industrial"] .kpi-red   { background: rgba(239,68,68,.1) !important; border-color: rgba(239,68,68,.2) !important; }
+.kpi-value { color: var(--text-primary) !important; }
+.kpi-label { color: var(--text-secondary) !important; }
+
+/* ── Safety banner ── */
+[data-theme="dark"] .safety-banner,
+[data-theme="industrial"] .safety-banner {
+  background: rgba(245,158,11,.08) !important;
+  border-color: rgba(245,158,11,.25) !important;
+}
+[data-theme="dark"] .safety-banner strong,
+[data-theme="industrial"] .safety-banner strong { color: #fbbf24 !important; }
+[data-theme="dark"] .safety-banner p,
+[data-theme="industrial"] .safety-banner p { color: #fcd34d !important; }
+
+/* ── Safety card ── */
+[data-theme="dark"] .safety-card,
+[data-theme="industrial"] .safety-card {
+  background: rgba(245,158,11,.06) !important;
+  border-color: rgba(245,158,11,.2) !important;
+}
+
+/* ── LOTO box ── */
+[data-theme="dark"] .loto-box,
+[data-theme="industrial"] .loto-box {
+  background: rgba(245,158,11,.06) !important;
+  border-color: rgba(245,158,11,.2) !important;
+}
+
+/* ── Filter tabs ── */
+.filter-tab { background: var(--bg-input) !important; color: var(--text-secondary) !important; border-color: var(--border-input) !important; }
+.filter-tab:hover  { background: var(--bg-nav-hover) !important; }
+.filter-tab.active { background: var(--brand) !important; color: #fff !important; border-color: var(--brand) !important; }
+
+/* ── Card links ── */
+.card-link, .tc-link, .sci-link, .back-btn { color: var(--brand) !important; }
+
+/* ── Step numbers ── */
+.step-num  { background: var(--brand) !important; }
+.list-num  { background: var(--brand-light) !important; color: var(--brand) !important; }
+
+/* ── Tool chips ── */
+.tool-chip { background: var(--brand-light) !important; color: var(--brand) !important; border-color: color-mix(in srgb, var(--brand) 30%, transparent) !important; }
+
+/* ── FAQ ── */
+.faq-item { border-color: var(--border) !important; }
+.faq-q    { background: var(--bg-input) !important; color: var(--text-primary) !important; }
+.faq-item.open .faq-q { background: var(--brand-light) !important; color: var(--brand) !important; }
+.faq-a    { background: var(--bg-card) !important; color: var(--text-secondary) !important; }
+
+/* ── Settings summary ── */
+.ss-row   { background: var(--bg-input) !important; color: var(--text-secondary) !important; }
+.ss-row strong { color: var(--text-primary) !important; }
+
+/* ── Form labels ── */
+.form-group label { color: var(--text-primary) !important; }
+
+/* ── Chat modal ── */
+.chat-modal { background: var(--bg-card) !important; }
+.chat-modal-messages { background: var(--bg-page) !important; }
+.chat-msg-bubble-expert { background: var(--bg-card) !important; border-color: var(--border) !important; color: var(--text-primary) !important; }
+.chat-modal-input { background: var(--bg-card) !important; border-top-color: var(--border) !important; }
+
+/* ── Ticket details ── */
+.ticket-details { background: var(--bg-input) !important; }
+.td-row { color: var(--text-secondary) !important; }
+.td-row strong { color: var(--text-primary) !important; }
+
+/* ── Expert card ── */
+.expert-card { background: var(--bg-input) !important; border-color: var(--border) !important; }
+
+/* ── Header ── */
+.chat-header { background: var(--bg-header) !important; }
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-page); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
